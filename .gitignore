@@ -1,0 +1,39 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+**/.env
+**/.env.*
+!**/.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded data
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Generated reports
+backend/data/*
+!backend/data/.gitkeep
+backend/data_backup_empty
+backend/upload
+
+# Empty legacy placeholders not used by the application
+/backend/app/config.py
+/backend/app/routes
+/backend/app/services
+/backend/app/utils
+
+# Node
+node_modules/
+dist/
+
+# Editor
+.vscode/
+.idea/
+
+# Environment
+.DS_Store
