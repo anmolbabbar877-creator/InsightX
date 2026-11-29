@@ -8,6 +8,8 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
@@ -23,7 +25,10 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://insightx-api.onrender.com/api
+        fromService:
+          type: web
+          name: insightx-api
+          envVarKey: RENDER_EXTERNAL_URL
     routes:
       - type: rewrite
         source: /*
