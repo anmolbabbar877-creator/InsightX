@@ -1,5 +1,7 @@
 # InsightX
 
+**Live website:** [Open InsightX](https://insightx-web.onrender.com)
+
 InsightX is a React and FastAPI data analytics app for CSV/XLSX uploads, data quality checks, charts, machine-learning experiments, PDF reports, and Gemini-assisted analysis.
 
 ## Run locally
@@ -40,14 +42,13 @@ Open `http://localhost:5173`. The frontend uses `http://127.0.0.1:8000/api` by d
 
 ## Deploy to Render
 
-The root `render.yaml` defines a FastAPI web service and a React static site. After the project is pushed to GitHub:
+The root `render.yaml` configures the FastAPI backend and React website on Render. The live website is [InsightX](https://insightx-web.onrender.com).
 
-1. In Render, create a new **Blueprint** and connect the InsightX repository.
-2. Enter your Gemini API key when Render asks for `GEMINI_API_KEY`. Do not put the key in GitHub or `render.yaml`.
-3. Deploy both services. The frontend and backend URLs in `render.yaml` are `insightx-web.onrender.com` and `insightx-api.onrender.com`; update those names consistently if Render requires different names.
+The Gemini API key is stored in Render as the `GEMINI_API_KEY` environment variable. Never put the key in GitHub or `render.yaml`.
 
-The Blueprint uses Render's free services for a demo. Free web services can sleep after inactivity, and their filesystem is temporary. Uploaded files and the SQLite database can disappear when the backend restarts or redeploys. Use persistent storage before relying on it for long-term data.
+Render's free services can sleep after inactivity, and the backend's temporary file storage can lose uploaded files and its SQLite database after a restart or redeploy. Use persistent storage before relying on it for long-term data.
 
 ## Environment settings
 
-Backend settings are listed in `backend/.env.example`. The frontend setting is in `frontend/.env.example`. Never commit real `.env` files or API keys.
+Backend settings are listed in `backend/.env.example`; frontend settings are in `frontend/.env.example`. Never commit real `.env` files or API keys.
+
