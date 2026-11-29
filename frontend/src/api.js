@@ -1,9 +1,15 @@
-
 import axios from "axios";
 
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api"
-).replace(/\/+$/, "");
+let configuredApiUrl =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+
+while (configuredApiUrl.endsWith("/")) {
+  configuredApiUrl = configuredApiUrl.slice(0, -1);
+}
+
+const API_BASE_URL = configuredApiUrl.endsWith("/api")
+  ? configuredApiUrl
+  : configuredApiUrl + "/api";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -60,6 +66,7 @@ export async function askAI(question, id) {
     )
   ).data;
 }
+
 export async function runML(target, task, id) {
   return (await api.post("/ml/analyze", {
     target,
@@ -75,7 +82,7 @@ export async function createPDF(id) {
 }
 
 export function reportURL(filename) {
-  return `http://127.0.0.1:8000/api/reports/download/${encodeURIComponent(filename)}`;
+  return API_BASE_URL + "/reports/download/" + encodeURIComponent(filename);
 }
 
 export default api;
